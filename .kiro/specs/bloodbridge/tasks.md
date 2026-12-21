@@ -37,7 +37,7 @@ Build BLOODBRIDGE as a static site with vanilla JavaScript ES modules and `local
     - **Property 8: Plasma and platelet compatibility mirror red cell ABO rules**
     - **Validates: Requirements 6.4, 6.5**
 
-  - [ ] 2.4 Implement `member-a-database-matching/data-store.js`
+  - [x] 2.4 Implement `member-a-database-matching/data-store.js`
     - Implement `serialize`, `deserialize`, `nextId(prefix, items)`, and `createStore(storage, now)` with `load`, `save`, `reset`, `addDonor`, `addRequest`, `addAlerts`, `updateAlert`, `updateRequest`, and `findDonorByPhone`
     - Use the `bloodbridge.v1` key; re-seed and warn when stored data is corrupt; fall back to an in-memory adapter when `localStorage` is unavailable
     - Export a small `createMemoryStorage()` helper for tests
