@@ -25,7 +25,7 @@ Build BLOODBRIDGE as a static site with vanilla JavaScript ES modules and `local
     - _Requirements: 1.4_
 
 - [ ] 2. Member A: blood groups and data store
-  - [ ] 2.1 Implement `member-a-database-matching/blood-groups.js`
+  - [x] 2.1 Implement `member-a-database-matching/blood-groups.js`
     - Export `BLOOD_GROUPS`, `COMPONENTS`, `parseGroup`, `antigens`, and `isCompatible(donorGroup, patientGroup, component)` using the antigen subset rules for Red_Cells, Plasma, and Platelets
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
