@@ -1,0 +1,15 @@
+{
+  "name": "bloodbridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Blood and platelet shortage matching demo with sample data and simulated alerts.",
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "vitest --run"
+  },
+  "devDependencies": {
+    "fast-check": "^4.3.0",
+    "vitest": "^3.2.4"
+  }
+}
