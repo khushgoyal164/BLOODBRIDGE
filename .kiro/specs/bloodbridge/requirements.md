@@ -145,7 +145,8 @@ Medical rules in this document are simplified for a demonstration and are not cl
 5. WHEN Simulated_Alerts are stored, THE Alert_Service SHALL display each alert on screen as a simulated message preview.
 6. IF no eligible donor remains outside the Alert_Cooldown for an Emergency_Request, THEN THE Alert_Service SHALL show the message "No eligible donors available; try again after cooldown".
 7. WHEN a donor responds to a Simulated_Alert with "Accept" or "Decline", THE Alert_Service SHALL store the response on that Simulated_Alert.
-8. WHEN the number of accepted Simulated_Alerts for an Emergency_Request reaches the requested number of units, THE Alert_Service SHALL change the Emergency_Request status to "Fulfilled".
+8. WHEN the number of accepted Simulated_Alerts approved by a blood bank officer for an Emergency_Request reaches the requested number of units, THE Alert_Service SHALL change the Emergency_Request status to "Fulfilled".
+9. WHEN a blood bank officer approves a Simulated_Alert with the response "Accept", THE Alert_Service SHALL mark that alert as approved.
 
 ### Requirement 9: Blood Bank Dashboard
 

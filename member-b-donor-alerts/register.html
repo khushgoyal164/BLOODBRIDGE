@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BLOODBRIDGE - Register donor</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Register donor</h1>
+    <form id="donor-form" novalidate>
+      <p><label>Name <input name="name"></label> <span class="error" data-for="name"></span></p>
+      <p><label>Phone <input name="phone" type="tel"></label> <span class="error" data-for="phone"></span></p>
+      <p><label>City <input name="city"></label> <span class="error" data-for="city"></span></p>
+      <p><label>Date of birth <input name="dob" type="date"></label> <span class="error" data-for="dob"></span></p>
+      <p><label>Weight (kg) <input name="weightKg" type="number"></label> <span class="error" data-for="weightKg"></span></p>
+      <p><label>Hemoglobin (g/dL) <input name="hemoglobin" type="number" step="0.1"></label> <span class="error" data-for="hemoglobin"></span></p>
+      <p><label>Blood group <select name="bloodGroup"><option value="">-- select --</option></select></label> <span class="error" data-for="bloodGroup"></span></p>
+      <fieldset>
+        <legend>Last donation (optional)</legend>
+        <p><label>Red cells <input name="last_Red_Cells" type="date"></label></p>
+        <p><label>Platelets <input name="last_Platelets" type="date"></label></p>
+        <p><label>Plasma <input name="last_Plasma" type="date"></label></p>
+      </fieldset>
+      <p><label>Tattoo/piercing date (optional) <input name="tattooDate" type="date"></label></p>
+      <p><label><input name="illness" type="checkbox"> Currently ill or on antibiotics</label></p>
+      <button type="submit">Register</button>
+    </form>
+    <section id="result"></section>
+  </main>
+  <script type="module" src="/member-b-donor-alerts/register.js"></script>
+</body>
+</html>

@@ -1,13 +1,15 @@
 // Member A: Data_Store. The only module that touches browser storage.
 // State = { donors: [], requests: [], inventory: [], alerts: [] }, dates as ISO strings.
 
+import { buildSampleData } from './sample-data.js';
+
 /** localStorage key for all BLOODBRIDGE data. */
 export const STORAGE_KEY = 'bloodbridge.v1';
 
 const STATE_KEYS = ['donors', 'requests', 'inventory', 'alerts'];
 
 /** @returns {{donors: [], requests: [], inventory: [], alerts: []}} */
-function emptyState() {
+export function emptyState() {
   return { donors: [], requests: [], inventory: [], alerts: [] };
 }
 
@@ -88,14 +90,14 @@ function probeLocalStorage() {
  * Create a Data_Store.
  *
  * `buildSeed(now)` returns the State used when storage is empty, corrupt, or
- * reset. It defaults to an empty State for now; task 2.7 will supply the
- * sample data builder (buildSampleData) from sample-data.js.
+ * reset. It defaults to buildSampleData from sample-data.js (Req 2.1–2.3, 2.5).
+ * Pass `emptyState` (or any builder) to override, e.g. in tests.
  *
  * @param {Storage} [storage] defaults to localStorage, or memory if unavailable
  * @param {Date} [now]
  * @param {(now: Date) => object} [buildSeed]
  */
-export function createStore(storage, now = new Date(), buildSeed = () => emptyState()) {
+export function createStore(storage, now = new Date(), buildSeed = buildSampleData) {
   let persistent = true;
   if (!storage) {
     storage = probeLocalStorage();
