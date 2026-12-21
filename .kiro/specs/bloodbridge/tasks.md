@@ -82,7 +82,7 @@ Build BLOODBRIDGE as a static site with vanilla JavaScript ES modules and `local
     - **Validates: Requirements 3.4, 3.5**
 
 - [ ] 4. Member C: platelet expiry and request validation
-  - [ ] 4.1 Implement `member-c-hospital-dashboard/expiry.js`
+  - [x] 4.1 Implement `member-c-hospital-dashboard/expiry.js`
     - Export `SHELF_LIFE_HOURS`, `getExpiry(unit)`, `getStatus(unit, now)`, and `formatRemaining(ms)`
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
