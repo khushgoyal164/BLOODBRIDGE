@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOODBRIDGE - Dashboard</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <h1>Hospital dashboard</h1>
+  <p id="persist-note"></p>
+  <p><button type="button" id="reload">Reload</button></p>
+
+  <h2>Inventory</h2>
+  <div id="inventory"></div>
+
+  <h2>Open requests</h2>
+  <div id="open-requests"></div>
+
+  <h2>Simulated messages</h2>
+  <div id="messages"></div>
+
+  <h2>Fulfilled requests</h2>
+  <div id="fulfilled"></div>
+
+  <h2>Awaiting approval</h2>
+  <p id="approval-message"></p>
+  <div id="approvals"></div>
+
+  <h2>Platelet countdown</h2>
+  <div id="platelets"></div>
+  <h3>Expired platelets</h3>
+  <div id="expired-platelets"></div>
+
+  <h2>Recent alerts</h2>
+  <div id="recent-alerts"></div>
+
+  <script type="module" src="/member-c-hospital-dashboard/dashboard.js"></script>
+</body>
+</html>

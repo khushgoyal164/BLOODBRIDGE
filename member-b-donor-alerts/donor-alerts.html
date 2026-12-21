@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLOODBRIDGE - Donor alerts</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Donor alerts (simulated phone inbox)</h1>
+    <p>
+      <label for="donor-select">Donor</label>
+      <select id="donor-select"></select>
+      <label><input type="checkbox" id="show-all"> Show all donors</label>
+    </p>
+    <p id="message" role="status"></p>
+    <div id="alert-list"></div>
+  </main>
+  <script type="module" src="/member-b-donor-alerts/donor-alerts.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOODBRIDGE</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <h1>BLOODBRIDGE</h1>
+  <p>Connects hospitals with compatible, eligible blood donors and tracks inventory expiry.</p>
+
+  <ul>
+    <li><a href="/member-b-donor-alerts/register.html">Register donor</a></li>
+    <li><a href="/member-b-donor-alerts/donor-alerts.html">Donor alerts</a></li>
+    <li><a href="/member-c-hospital-dashboard/request.html">Emergency request</a></li>
+    <li><a href="/member-c-hospital-dashboard/dashboard.html">Dashboard</a></li>
+  </ul>
+
+  <h2>Demo flow</h2>
+  <ol>
+    <li>Emergency request page: submit or load R-0001 to see compatible donors and deferral reasons.</li>
+    <li>Dashboard: Send alert (5 donors, 72 h cooldown).</li>
+    <li>Donor alerts: Accept/Decline as a donor.</li>
+    <li>Dashboard: Approve accepted donors → request Fulfilled.</li>
+    <li>Dashboard: platelet expiry countdown.</li>
+  </ol>
+
+  <button id="reset-btn" type="button">Reset sample data</button>
+  <span id="reset-msg" role="status"></span>
+
+  <p><small>Demo only. Medical rules are simplified and are not clinical guidance.</small></p>
+
+  <script type="module">
+    import { renderNav } from '/shared/nav.js';
+    import { createStore } from '/member-a-database-matching/data-store.js';
+
+    renderNav('home');
+
+    // Seed sample data on first visit.
+    createStore().load();
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      createStore().reset(new Date());
+      document.getElementById('reset-msg').textContent = 'Sample data restored.';
+    });
+  </script>
+</body>
+</html>

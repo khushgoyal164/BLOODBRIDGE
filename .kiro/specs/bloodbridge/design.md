@@ -173,7 +173,9 @@ All dates are ISO 8601 strings in storage and `Date` objects inside functions. `
 - `buildAlerts(batch, request, now, existingAlerts): Alert[]` — one alert per donor (Req 8.4)
 - `sendAlertBatch(store, requestId, now): { alerts: Alert[], message: string|null }` — runs match → select → build → save; returns `"No eligible donors available; try again after cooldown"` when the batch is empty (Req 8.5, 8.6)
 - `applyResponse(alert, response, now): Alert` (Req 8.7)
-- `computeRequestStatus(request, alerts): 'Open'|'Fulfilled'` — `Fulfilled` when accepted alerts for the request ≥ `request.units` (Req 8.8)
+- `computeRequestStatus(request, alerts): 'Open'|'Fulfilled'` — `Fulfilled` when alerts for the request with `response === 'Accept'` and `approved === true` ≥ `request.units` (Req 8.8)
+- `respondToAlert(store, alertId, response, now): Alert` — applies the response, saves the alert, recomputes and saves the request status (Req 8.7, 8.8). A Decline clears any approval.
+- `approveAlert(store, alertId, now): { alert, requestStatus }` — blood bank officer approval; only for alerts with response `Accept` (throws otherwise); sets `approved: true`, `approvedAt`, then recomputes and saves the request status (Req 8.8, 8.9)
 - `formatPreview(alert, donor): string` — e.g. "BLOODBRIDGE: Hi Amina, City Hospital urgently needs O- Platelets. Reply ACCEPT or DECLINE."
 
 **`donor-alerts.html` / `donor-alerts.js`**: donor inbox. Pick a donor ID, see their Simulated_Alerts, click Accept or Decline (Req 8.7). After a response, the request status is recomputed and saved (Req 8.8).
@@ -225,7 +227,8 @@ Unit = { id: "U-0001", component: "Platelets", bloodGroup: "A+", collectedAt }
 
 Alert = {
   id: "AL-0001", donorId, requestId, component, hospital,
-  sentAt, response: null | "Accept" | "Decline", respondedAt: null | ISO
+  sentAt, response: null | "Accept" | "Decline", respondedAt: null | ISO,
+  approved: false | true, approvedAt: null | ISO
 }
 ```
 
@@ -351,7 +354,7 @@ Alert = {
 
 ### Property 17: Fulfillment status
 
-*For any* request and set of alerts with random responses, `computeRequestStatus` returns `Fulfilled` if and only if the number of `Accept` responses for that request is at least `request.units`.
+*For any* request and set of alerts with random responses, `computeRequestStatus` returns `Fulfilled` if and only if the number of approved `Accept` responses for that request is at least `request.units`.
 
 **Validates: Requirements 8.8**
 

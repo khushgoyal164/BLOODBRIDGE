@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOODBRIDGE - Emergency request</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+  <h1>Emergency request</h1>
+
+  <p>
+    <label for="existing">Load existing request</label>
+    <select id="existing"><option value="">-- choose --</option></select>
+  </p>
+
+  <form id="request-form" novalidate>
+    <p>
+      <label for="hospital">Hospital</label>
+      <input id="hospital" name="hospital" type="text">
+      <span class="error" data-for="hospital"></span>
+    </p>
+    <p>
+      <label for="patientGroup">Patient blood group</label>
+      <select id="patientGroup" name="patientGroup"><option value="">-- choose --</option></select>
+      <span class="error" data-for="patientGroup"></span>
+    </p>
+    <p>
+      <label for="component">Component</label>
+      <select id="component" name="component"><option value="">-- choose --</option></select>
+      <span class="error" data-for="component"></span>
+    </p>
+    <p>
+      <label for="units">Units (1-10)</label>
+      <input id="units" name="units" type="number" min="1" max="10" step="1">
+      <span class="error" data-for="units"></span>
+    </p>
+    <p>
+      <label for="urgency">Urgency</label>
+      <select id="urgency" name="urgency"><option value="">-- choose --</option></select>
+      <span class="error" data-for="urgency"></span>
+    </p>
+    <p>
+      <label for="phone">Contact phone</label>
+      <input id="phone" name="phone" type="tel">
+      <span class="error" data-for="phone"></span>
+    </p>
+    <button type="submit">Submit request</button>
+  </form>
+
+  <p id="message"></p>
+  <div id="results"></div>
+
+  <script type="module" src="/member-c-hospital-dashboard/request.js"></script>
+</body>
+</html>
